@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "137275695836",
+    "firebase_url": "https://foody-search-app-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "foody-search-app",
+    "storage_bucket": "foody-search-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:137275695836:android:0d25535d94c1301bf4ca19",
+        "android_client_info": {
+          "package_name": "com.quyenfunc.foody.foody_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCa2bWq-Gc2XiHKk0hJmIHFdTB1Se337jI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
