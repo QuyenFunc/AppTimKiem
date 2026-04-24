@@ -149,9 +149,12 @@ class ProfilePage extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                'Hũ chi tiêu của tôi 🍯',
-                style: GoogleFonts.quicksand(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+              Expanded(
+                child: Text(
+                  'Hũ chi tiêu của tôi 🍯',
+                  style: GoogleFonts.quicksand(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
               Row(
                 children: [

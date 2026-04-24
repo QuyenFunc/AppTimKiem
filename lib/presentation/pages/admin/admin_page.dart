@@ -59,9 +59,12 @@ class _AdminPageState extends State<AdminPage> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  'Danh sách nhà hàng (${displayList.length})',
-                  style: GoogleFonts.quicksand(fontSize: 18, fontWeight: FontWeight.bold),
+                Expanded(
+                  child: Text(
+                    'Danh sách nhà hàng (${displayList.length})',
+                    style: GoogleFonts.quicksand(fontSize: 18, fontWeight: FontWeight.bold),
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
                 const Icon(Icons.sort_by_alpha, color: Colors.grey, size: 20),
               ],
