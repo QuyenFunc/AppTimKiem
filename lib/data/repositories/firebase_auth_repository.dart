@@ -72,14 +72,22 @@ class FirebaseAuthRepository implements AuthRepository {
     return null;
   }
 
-  // Get all users (for User Management)
+  @override
   Future<List<UserEntity>> getAllUsers() async {
     final snapshot = await _firestore.collection('users').get();
     return snapshot.docs.map((doc) => UserModel.fromJson(doc.data())).toList();
   }
 
+  @override
   Future<void> deleteUser(String uid) async {
     await _firestore.collection('users').doc(uid).delete();
     // Note: Deleting from Auth requires user to be logged in or admin SDK
+  }
+
+  @override
+  Future<void> updateUserFavorites(String userId, List<String> favoriteIds) async {
+    await _firestore.collection('users').doc(userId).update({
+      'favoriteIds': favoriteIds,
+    });
   }
 }

@@ -4,6 +4,9 @@ class MenuItemEntity {
   final String description;
   final double price;
   final String imageUrl;
+  final String? category;
+  final double? calories;
+  final bool isAvailable;
 
   MenuItemEntity({
     required this.id,
@@ -11,5 +14,8 @@ class MenuItemEntity {
     required this.description,
     required this.price,
     required this.imageUrl,
+    this.category,
+    this.calories,
+    this.isAvailable = true,
   });
 }

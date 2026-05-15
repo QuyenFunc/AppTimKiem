@@ -22,6 +22,10 @@ class RestaurantEntity {
   final String? priceRange;
   final List<MenuItemEntity> menu;
   final List<ReviewEntity> reviews;
+  final String? ownerId;
+  final String? status;
+  final List<String> gallery;
+  final int views;
 
   RestaurantEntity({
     required this.id,
@@ -44,5 +48,9 @@ class RestaurantEntity {
     this.priceRange,
     this.menu = const [],
     this.reviews = const [],
+    this.ownerId,
+    this.status,
+    this.gallery = const [],
+    this.views = 0,
   });
 }

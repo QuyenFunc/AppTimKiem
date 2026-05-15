@@ -70,22 +70,36 @@ class _RegisterPageState extends State<RegisterPage> {
               ),
               const SizedBox(height: 20),
               const Text('Bạn muốn đăng ký là:', style: TextStyle(fontWeight: FontWeight.bold)),
-              Row(
+              Wrap(
                 children: [
-                  Expanded(
+                  SizedBox(
+                    width: MediaQuery.of(context).size.width * 0.4,
                     child: RadioListTile<UserRole>(
-                      title: const Text('Thành viên'),
+                      title: const Text('Thành viên', style: TextStyle(fontSize: 12)),
                       value: UserRole.user,
                       groupValue: _selectedRole,
                       onChanged: (v) => setState(() => _selectedRole = v!),
+                      contentPadding: EdgeInsets.zero,
                     ),
                   ),
-                  Expanded(
+                  SizedBox(
+                    width: MediaQuery.of(context).size.width * 0.4,
                     child: RadioListTile<UserRole>(
-                      title: const Text('Quản trị'),
+                      title: const Text('Chủ quán', style: TextStyle(fontSize: 12)),
+                      value: UserRole.owner,
+                      groupValue: _selectedRole,
+                      onChanged: (v) => setState(() => _selectedRole = v!),
+                      contentPadding: EdgeInsets.zero,
+                    ),
+                  ),
+                  SizedBox(
+                    width: MediaQuery.of(context).size.width * 0.4,
+                    child: RadioListTile<UserRole>(
+                      title: const Text('Quản trị', style: TextStyle(fontSize: 12)),
                       value: UserRole.admin,
                       groupValue: _selectedRole,
                       onChanged: (v) => setState(() => _selectedRole = v!),
+                      contentPadding: EdgeInsets.zero,
                     ),
                   ),
                 ],

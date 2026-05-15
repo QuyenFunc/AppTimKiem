@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -5,10 +6,12 @@ import 'package:latlong2/latlong.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
+import '../../providers/auth_provider.dart';
 import '../../providers/restaurant_provider.dart';
 import '../../../data/models/restaurant_model.dart';
 import '../../../data/models/menu_item_model.dart';
 import '../../../domain/entities/restaurant_entity.dart';
+import '../../../domain/entities/user_entity.dart';
 
 class AddRestaurantPage extends StatefulWidget {
   final RestaurantEntity? restaurant;
@@ -36,6 +39,8 @@ class _AddRestaurantPageState extends State<AddRestaurantPage> {
   final List<String> _selectedDietary = [];
   String? _origin;
   String? _priceRange;
+  String? _status;
+  List<String> _gallery = [];
 
   List<MenuItemModel> _menuItems = [];
   bool _isSearching = false;
@@ -87,6 +92,8 @@ class _AddRestaurantPageState extends State<AddRestaurantPage> {
       _selectedDietary.addAll(r.dietaryTags);
       _origin = r.origin;
       _priceRange = r.priceRange;
+      _status = r.status;
+      _gallery = List<String>.from(r.gallery);
     }
   }
 
@@ -118,6 +125,52 @@ class _AddRestaurantPageState extends State<AddRestaurantPage> {
     final ImagePicker picker = ImagePicker();
     final XFile? image = await picker.pickImage(source: ImageSource.gallery);
     return image?.path;
+  }
+
+  Future<void> _pickGalleryImage() async {
+    final path = await _pickImage();
+    if (path != null) {
+      setState(() => _gallery.add(path));
+    }
+  }
+
+  Widget _buildGalleryGrid() {
+    if (_gallery.isEmpty) return const SizedBox.shrink();
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 4,
+        mainAxisSpacing: 8,
+        crossAxisSpacing: 8,
+      ),
+      itemCount: _gallery.length,
+      itemBuilder: (context, index) {
+        final path = _gallery[index];
+        return Stack(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: path.startsWith('http')
+                  ? Image.network(path, fit: BoxFit.cover, width: double.infinity, height: double.infinity)
+                  : Image.file(File(path), fit: BoxFit.cover, width: double.infinity, height: double.infinity),
+            ),
+            Positioned(
+              top: 0,
+              right: 0,
+              child: GestureDetector(
+                onTap: () => setState(() => _gallery.removeAt(index)),
+                child: Container(
+                  padding: const EdgeInsets.all(2),
+                  decoration: const BoxDecoration(color: Colors.black54, shape: BoxShape.circle),
+                  child: const Icon(Icons.close, size: 14, color: Colors.white),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   @override
@@ -193,11 +246,25 @@ class _AddRestaurantPageState extends State<AddRestaurantPage> {
               _buildSectionTitle('Ẩm thực & Giá'),
               _buildDropdown('Loại hình', _cuisineType, ['Phở', 'Bún chả', 'Nướng', 'Lẩu', 'Cafe', 'Pizza', 'Trà sữa', 'Ăn vặt', 'Cơm văn phòng'], (v) => setState(() => _cuisineType = v)),
               const SizedBox(height: 8),
-              _buildDropdown('Quốc gia', _origin, ['Việt Nam', 'Thái Lan', 'Hàn Quốc', 'Nhật Bản', 'Âu-Mỹ'], (v) => setState(() => _origin = v)),
+              _buildDropdown('Quốc gia', _origin, ['Việt Nam', 'Thái Lan', 'Hàn Quốc', 'Nhật Bản', ' Âu-Mỹ'], (v) => setState(() => _origin = v)),
               const SizedBox(height: 8),
               _buildDropdown('Phân khúc giá', _priceRange, ['Dưới 100k', '100k-300k', 'Trên 500k'], (v) => setState(() => _priceRange = v)),
               const SizedBox(height: 8),
               _buildMultiSelect('Đặc điểm món ăn', _dietaryOptions, _selectedDietary),
+
+              _buildSectionTitle('Trạng thái & Hình ảnh bổ sung'),
+              _buildDropdown('Trạng thái hoạt động', _status, ['open', 'closed', 'busy'], (v) => setState(() => _status = v)),
+              const SizedBox(height: 16),
+              const Text('Bộ sưu tập ảnh', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.grey)),
+              const SizedBox(height: 8),
+              _buildGalleryGrid(),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: _pickGalleryImage,
+                icon: const Icon(Icons.add_a_photo),
+                label: const Text('THÊM ẢNH VÀO BỘ SƯU TẬP'),
+                style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 50)),
+              ),
 
               _buildSectionTitle('Thực đơn'),
               ..._menuItems.asMap().entries.map((entry) {
@@ -390,6 +457,14 @@ class _AddRestaurantPageState extends State<AddRestaurantPage> {
         imageUrl = 'https://images.unsplash.com/photo-$photoId?q=80&w=800';
       }
 
+      final currentUser = context.read<AuthProvider>().currentUser;
+      String? ownerId = widget.restaurant?.ownerId;
+      
+      // Nếu là Chủ quán đang thêm quán mới, tự động gán ownerId
+      if (widget.restaurant == null && currentUser?.role == UserRole.owner) {
+        ownerId = currentUser?.id;
+      }
+
       final restaurant = RestaurantModel(
         id: widget.restaurant?.id ?? DateTime.now().millisecondsSinceEpoch.toString(),
         name: _nameController.text,
@@ -411,6 +486,10 @@ class _AddRestaurantPageState extends State<AddRestaurantPage> {
         priceRange: _priceRange,
         menu: _menuItems,
         reviews: widget.restaurant?.reviews ?? [],
+        ownerId: ownerId,
+        status: _status ?? widget.restaurant?.status ?? 'open',
+        gallery: _gallery,
+        views: widget.restaurant?.views ?? 0,
       );
       
       if (widget.restaurant == null) {

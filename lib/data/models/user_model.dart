@@ -16,7 +16,11 @@ class UserModel extends UserEntity {
       name: json['name'] ?? 'Người dùng',
       email: json['email'] ?? '',
       avatarUrl: json['avatarUrl'],
-      role: json['role'] == 'admin' ? UserRole.admin : UserRole.user,
+      role: json['role'] == 'admin' 
+          ? UserRole.admin 
+          : json['role'] == 'owner' 
+              ? UserRole.owner 
+              : UserRole.user,
       favoriteIds: json['favoriteIds'] != null ? List<String>.from(json['favoriteIds']) : <String>[],
     );
   }
@@ -27,7 +31,7 @@ class UserModel extends UserEntity {
       'name': name,
       'email': email,
       'avatarUrl': avatarUrl,
-      'role': role == UserRole.admin ? 'admin' : 'user',
+      'role': role == UserRole.admin ? 'admin' : role == UserRole.owner ? 'owner' : 'user',
       'favoriteIds': favoriteIds,
     };
   }

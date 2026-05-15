@@ -24,20 +24,24 @@ class RestaurantModel extends RestaurantEntity {
     super.priceRange,
     super.menu,
     super.reviews,
+    super.ownerId,
+    super.status,
+    super.gallery,
+    super.views = 0,
   });
 
   factory RestaurantModel.fromJson(Map<String, dynamic> json) {
     return RestaurantModel(
-      id: json['id'],
-      name: json['name'],
-      address: json['address'],
-      imageUrl: json['imageUrl'],
-      rating: (json['rating'] as num).toDouble(),
-      reviewCount: json['reviewCount'] as int,
+      id: json['id'] ?? '',
+      name: json['name'] ?? '',
+      address: json['address'] ?? '',
+      imageUrl: json['imageUrl'] ?? '',
+      rating: (json['rating'] as num?)?.toDouble() ?? 0.0,
+      reviewCount: json['reviewCount'] as int? ?? 0,
       openingHours: json['openingHours'],
       phoneNumber: json['phoneNumber'],
-      latitude: (json['latitude'] as num).toDouble(),
-      longitude: (json['longitude'] as num).toDouble(),
+      latitude: (json['latitude'] as num?)?.toDouble() ?? 0.0,
+      longitude: (json['longitude'] as num?)?.toDouble() ?? 0.0,
       parkingType: json['parkingType'],
       facilities: List<String>.from(json['facilities'] ?? []),
       capacity: json['capacity'],
@@ -54,6 +58,10 @@ class RestaurantModel extends RestaurantEntity {
               ?.map((i) => ReviewModel.fromJson(Map<String, dynamic>.from(i as Map)))
               .toList() ??
           [],
+      ownerId: json['ownerId'],
+      status: json['status'],
+      gallery: List<String>.from(json['gallery'] ?? []),
+      views: json['views'] ?? 0,
     );
   }
 
@@ -79,6 +87,10 @@ class RestaurantModel extends RestaurantEntity {
       'priceRange': priceRange,
       'menu': menu.map((i) => (i as MenuItemModel).toJson()).toList(),
       'reviews': reviews.map((i) => (i as ReviewModel).toJson()).toList(),
+      'ownerId': ownerId,
+      'status': status,
+      'gallery': gallery,
+      'views': views,
     };
   }
 }

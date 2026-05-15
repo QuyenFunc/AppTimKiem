@@ -43,4 +43,29 @@ class MockAuthRepository implements AuthRepository {
   Future<UserEntity?> getCurrentUser() async {
     return _currentUser;
   }
+
+  @override
+  Future<List<UserEntity>> getAllUsers() async {
+    return MockData.users;
+  }
+
+  @override
+  Future<void> deleteUser(String id) async {
+    MockData.users.removeWhere((u) => u.id == id);
+  }
+
+  @override
+  Future<void> updateUserFavorites(String userId, List<String> favoriteIds) async {
+    final userIndex = MockData.users.indexWhere((u) => u.id == userId);
+    if (userIndex != -1) {
+      final user = MockData.users[userIndex];
+      MockData.users[userIndex] = UserModel(
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        // Assuming UserModel has a way to handle favorites, or just mock it
+      );
+    }
+  }
 }

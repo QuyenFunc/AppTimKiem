@@ -1,4 +1,4 @@
-enum UserRole { user, admin }
+enum UserRole { user, owner, admin }
 
 class UserEntity {
   final String id;

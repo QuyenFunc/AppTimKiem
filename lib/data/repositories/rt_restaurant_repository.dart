@@ -70,13 +70,26 @@ class RealtimeRestaurantRepository implements RestaurantRepository {
         rating: newRating,
         reviewCount: restaurant.reviewCount + 1,
         openingHours: restaurant.openingHours,
+        phoneNumber: restaurant.phoneNumber,
         latitude: restaurant.latitude,
         longitude: restaurant.longitude,
+        parkingType: restaurant.parkingType,
+        facilities: restaurant.facilities,
+        capacity: restaurant.capacity,
+        vibes: restaurant.vibes,
+        cuisineType: restaurant.cuisineType,
+        dietaryTags: restaurant.dietaryTags,
+        origin: restaurant.origin,
+        priceRange: restaurant.priceRange,
         menu: restaurant.menu,
         reviews: updatedReviews,
+        ownerId: restaurant.ownerId,
+        status: restaurant.status,
+        gallery: restaurant.gallery,
+        views: restaurant.views,
       );
       
-      await _dbRef.child(restaurantId).update(updatedModel.toJson());
+      await _dbRef.child(restaurantId).set(updatedModel.toJson());
     }
   }
 }

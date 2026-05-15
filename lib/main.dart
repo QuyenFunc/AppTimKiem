@@ -10,6 +10,7 @@ import 'presentation/providers/ai_provider.dart';
 import 'presentation/providers/expense_provider.dart';
 import 'presentation/providers/user_history_provider.dart';
 import 'presentation/providers/analytics_provider.dart';
+import 'presentation/providers/owner_provider.dart';
 import 'presentation/pages/auth/login_page.dart';
 import 'presentation/pages/home/main_navigation.dart';
 
@@ -33,6 +34,10 @@ void main() async {
         ChangeNotifierProvider(create: (_) => AnalyticsProvider()),
         ChangeNotifierProvider(
           create: (_) => RestaurantProvider(restaurantRepository)..fetchRestaurants(),
+        ),
+        ChangeNotifierProxyProvider<AuthProvider, OwnerProvider>(
+          create: (_) => OwnerProvider(restaurantRepository),
+          update: (_, auth, owner) => owner!..setOwner(auth.currentUser?.id),
         ),
       ],
       child: const FoodyApp(),

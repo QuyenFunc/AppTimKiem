@@ -5,6 +5,7 @@ import '../../../domain/entities/user_entity.dart';
 import '../home/home_page.dart';
 import '../search/search_page.dart';
 import '../admin/admin_page.dart';
+import '../owner/owner_dashboard_page.dart';
 import '../profile/profile_page.dart';
 
 class MainNavigation extends StatefulWidget {
@@ -25,6 +26,7 @@ class _MainNavigationState extends State<MainNavigation> {
     final List<Widget> screens = [
       const HomePage(),
       const SearchPage(),
+      if (user?.role == UserRole.owner) const OwnerDashboardPage(),
       if (isAdmin) const AdminPage(),
       const ProfilePage(),
     ];
@@ -54,11 +56,17 @@ class _MainNavigationState extends State<MainNavigation> {
             activeIcon: Icon(Icons.search),
             label: 'Tìm kiếm',
           ),
+          if (user?.role == UserRole.owner)
+            const BottomNavigationBarItem(
+              icon: Icon(Icons.dashboard_customize_outlined),
+              activeIcon: Icon(Icons.dashboard_customize),
+              label: 'Quản trị quán',
+            ),
           if (isAdmin)
             const BottomNavigationBarItem(
               icon: Icon(Icons.admin_panel_settings_outlined),
               activeIcon: Icon(Icons.admin_panel_settings),
-              label: 'Quản trị',
+              label: 'Quản trị hệ thống',
             ),
           const BottomNavigationBarItem(
             icon: Icon(Icons.person_outline),
